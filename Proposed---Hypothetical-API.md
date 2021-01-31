@@ -8,7 +8,7 @@ creds = json.loads(Path('path/to/credentials.json').read_text())
 api = AuthAPI(**creds)
 ```
 
-### Authenticated API Overview
+## Specific Authenticated Methods
 The authenticated api inherits all functionality available in the public api.
 
 ```python
