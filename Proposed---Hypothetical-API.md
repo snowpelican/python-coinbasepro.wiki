@@ -8,7 +8,7 @@ creds = json.loads(Path('path/to/credentials.json').read_text())
 api = AuthAPI(**creds)
 ```
 
-## Specific Authenticated Methods
+## Note
 The authenticated api inherits all functionality available in the public api.
 
 ```python
@@ -17,7 +17,7 @@ api.products(fully_tradeable=True)
 api.historical_data(start='2021-01-01', product_id='BTC-USD')
 ```
 
-#### Authenticated methods
+## Specific Authenticated Methods
 These methods will fail if you try to call them from the public api.
 
 ```python
@@ -34,3 +34,31 @@ api.deposit(amount='350', currency='USD', payment_method_id=my_bank.id)
 # /deposits/payment-method
 # This endpoint requires the "transfer" permission. API key must belong to default profile.
 ```
+
+## Orders
+
+#### All Orders
+```python
+api.orders()
+```
+
+#### Open Orders
+```python
+api.orders(status='open')
+```
+
+#### Settled Orders
+When all fills have settled and any holds are cleared; Most common for historical order info
+```python
+api.orders(settled=True)
+```
+
+```python
+btc_acct = api.accounts(currency='BTC')
+```
+## Account History
+```python
+api.account_history(start='2021-01-01', account_id=btc_acct.id)
+# default end to now
+```
+returns response as is with details nesting for now.. until I want to figure out a cleaner way to handle response
