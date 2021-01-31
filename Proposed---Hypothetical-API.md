@@ -53,10 +53,11 @@ When all fills have settled and any holds are cleared; Most common for historica
 api.orders(settled=True)
 ```
 
+## Account History
 ```python
 btc_acct = api.accounts(currency='BTC')
 ```
-## Account History
+
 ```python
 api.account_history(start='2021-01-01', account_id=btc_acct.id)
 # default end to now
